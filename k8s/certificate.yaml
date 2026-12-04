@@ -1,0 +1,18 @@
+# Self-signed certificate for local/demo use (needs cert-manager).
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: selfsigned
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: wisecow-tls
+spec:
+  secretName: wisecow-tls
+  dnsNames: [wisecow.local]
+  issuerRef:
+    name: selfsigned
+    kind: Issuer
